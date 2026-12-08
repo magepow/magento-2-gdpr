@@ -9,16 +9,14 @@
 
 namespace Magepow\Gdpr\Controller\Index;
 
-use Magento\Framework\Controller\ResultFactory; 
+use Magento\Framework\Controller\ResultFactory;
 
 class Index extends \Magento\Framework\App\Action\Action
 {
-    
     /**
      *
      * @param \Magepow\Gdpr\Helper\Data $helper
      */
-    
     protected $_helper;
 
     public function __construct(
@@ -35,9 +33,12 @@ class Index extends \Magento\Framework\App\Action\Action
             $this->_view->loadLayout();
             $identifier = $this->_helper->getConfigModule('cookie_restriction/identifier');
             $response   = $this->_helper->getPageContent($identifier);
-            if(!$response) $response = __('Page %1 not found or empty', $identifier);
+            if (!$response) {
+                $response = __('Page %1 not found or empty', $identifier);
+            }
             $this->getResponse()->setBody($response);
-        }else {
+            return $this->getResponse();
+        } else {
             $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
             $resultRedirect->setUrl($this->_redirect->getRefererUrl());
             return $resultRedirect;
